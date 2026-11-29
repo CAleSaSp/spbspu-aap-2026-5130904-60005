@@ -4,9 +4,11 @@
 #include "./base-types.hpp"
 #include "./shape.hpp"
 
-namespace tsulyauf {
+namespace tsulyauf
+{
 
-  class Square final: public Shape {
+  class Square final: public Shape
+  {
   public:
     Square(double side, point_t pos);
 

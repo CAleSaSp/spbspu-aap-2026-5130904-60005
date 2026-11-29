@@ -89,6 +89,7 @@ tsulyauf::rectangle_t tsulyauf::getFrameRect(const Shape* const* arr, std::size_
     throw std::invalid_argument("Zero pointer array!");
   }
 
+  const double half = 0.5;
   double min_x = 0.0;
   double max_x = 0.0;
   double min_y = 0.0;
@@ -103,10 +104,10 @@ tsulyauf::rectangle_t tsulyauf::getFrameRect(const Shape* const* arr, std::size_
     }
 
     const rectangle_t rect = arr[i]->getFrameRect();
-    const double left = rect.pos.x - rect.width / 2.0;
-    const double right = rect.pos.x + rect.width / 2.0;
-    const double bottom = rect.pos.y - rect.height / 2.0;
-    const double top = rect.pos.y + rect.height / 2.0;
+    const double left = rect.pos.x - rect.width * half;
+    const double right = rect.pos.x + rect.width * half;
+    const double bottom = rect.pos.y - rect.height * half;
+    const double top = rect.pos.y + rect.height * half;
 
     if (!has_shapes)
     {
@@ -130,7 +131,7 @@ tsulyauf::rectangle_t tsulyauf::getFrameRect(const Shape* const* arr, std::size_
     throw std::invalid_argument("Zero pointer array!");
   }
 
-  return rectangle_t{max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+  return rectangle_t{max_x - min_x, max_y - min_y, {(min_x + max_x) * half, (min_y + max_y) * half}};
 }
 
 void tsulyauf::scale(Shape* const* arr, std::size_t size, point_t center, double k)

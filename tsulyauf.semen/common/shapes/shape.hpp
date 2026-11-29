@@ -3,9 +3,11 @@
 
 #include "./base-types.hpp"
 
-namespace tsulyauf {
+namespace tsulyauf
+{
 
-  class Shape {
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;

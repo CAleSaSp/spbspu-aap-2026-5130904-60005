@@ -4,9 +4,11 @@
 #include "./base-types.hpp"
 #include "./shape.hpp"
 
-namespace tsulyauf {
+namespace tsulyauf
+{
 
-  class Rubber final: public Shape {
+  class Rubber final: public Shape
+  {
   public:
     Rubber(double radius_external, double radius_internal, point_t pos_external, point_t pos_internal);
 

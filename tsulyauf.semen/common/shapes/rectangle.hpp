@@ -4,9 +4,11 @@
 #include "./base-types.hpp"
 #include "./shape.hpp"
 
-namespace tsulyauf {
+namespace tsulyauf
+{
 
-  class Rectangle final: public Shape {
+  class Rectangle final: public Shape
+  {
   public:
     Rectangle(double width, double height, point_t pos);
 
