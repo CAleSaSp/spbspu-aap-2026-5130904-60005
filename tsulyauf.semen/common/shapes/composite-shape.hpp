@@ -5,8 +5,10 @@
 
 #include "shape.hpp"
 
-namespace tsulyauf {
-  class CompositeShape final {
+namespace tsulyauf
+{
+  class CompositeShape final
+  {
   public:
     CompositeShape() noexcept;
     CompositeShape(const Shape* const* src, std::size_t src_size);
