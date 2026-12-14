@@ -77,7 +77,7 @@ void tsulyauf::CompositeShape::add(Shape* shape, std::size_t pos)
     throw std::invalid_argument("Zero shape pointer!");
   }
 
-  Shape** tmp_array = new Shape*[size_ + 1];
+  Shape** const tmp_array = new Shape*[size_ + 1];
   std::size_t i = 0;
   for (; i < pos; ++i)
   {
@@ -155,7 +155,7 @@ void tsulyauf::CompositeShape::remove(std::size_t pos)
     return;
   }
 
-  Shape** tmp = new Shape*[size_ - 1];
+  Shape** const tmp = new Shape*[size_ - 1];
   std::size_t i = 0;
   for (; i < pos; ++i)
   {
@@ -219,7 +219,7 @@ tsulyauf::Shape** tsulyauf::CompositeShape::cloneArray(const Shape* const* src, 
     return nullptr;
   }
 
-  Shape** tmp_array = new Shape*[src_size];
+  Shape** const tmp_array = new Shape*[src_size];
   std::size_t i = 0;
   try
   {
@@ -243,11 +243,11 @@ tsulyauf::Shape** tsulyauf::CompositeShape::cloneArray(const Shape* const* src, 
 
 void tsulyauf::CompositeShape::swap(tsulyauf::CompositeShape& other) noexcept
 {
-  std::size_t tmp_size = size_;
+  const std::size_t tmp_size = size_;
   size_ = other.size_;
   other.size_ = tmp_size;
 
-  Shape** tmp_array = array_;
+  Shape** const tmp_array = array_;
   array_ = other.array_;
   other.array_ = tmp_array;
 }
