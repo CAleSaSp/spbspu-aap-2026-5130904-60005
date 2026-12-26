@@ -1,34 +1,51 @@
 #include "rectangle.hpp"
 
-Rectangle::Rectangle(double width, double height, const point_t& pos):
-  width_(width),
-  height_(height),
-  pos_(pos)
-{}
+#include <stdexcept>
 
-double Rectangle::getArea() const
-{
-  return width_ * height_;
-}
+#include "base-types.hpp"
 
-rectangle_t Rectangle::getFrameRect() const
+namespace laptev
 {
-  return {width_, height_, pos_};
-}
+  Rectangle::Rectangle(double width, double height, const point_t& pos):
+    width_(width),
+    height_(height),
+    pos_(pos)
+  {
+    if (!(width_ > 0.0) || !(height_ > 0.0))
+    {
+      throw std::invalid_argument("Rectangle: width and height must be positive");
+    }
+  }
 
-void Rectangle::move(const point_t& pos)
-{
-  pos_ = pos;
-}
+  double Rectangle::getArea() const
+  {
+    return width_ * height_;
+  }
 
-void Rectangle::move(double dx, double dy)
-{
-  pos_.x += dx;
-  pos_.y += dy;
-}
+  rectangle_t Rectangle::getFrameRect() const
+  {
+    return {width_, height_, pos_};
+  }
 
-void Rectangle::scale(double k)
-{
-  width_ *= k;
-  height_ *= k;
+  void Rectangle::move(const point_t& pos)
+  {
+    pos_ = pos;
+  }
+
+  void Rectangle::move(double dx, double dy)
+  {
+    pos_.x += dx;
+    pos_.y += dy;
+  }
+
+  void Rectangle::scale(double k)
+  {
+    if (!(k > 0.0))
+    {
+      throw std::invalid_argument("Rectangle: scaling factor must be positive");
+    }
+
+    width_ *= k;
+    height_ *= k;
+  }
 }

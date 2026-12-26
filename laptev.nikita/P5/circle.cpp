@@ -1,36 +1,50 @@
 #include "circle.hpp"
 
-#include <cmath>
+#include <stdexcept>
 
+#include "base-types.hpp"
 #include "constants.hpp"
 
-Circle::Circle(double radius, const point_t& pos):
-  radius_(radius),
-  pos_(pos)
-{}
-
-double Circle::getArea() const
+namespace laptev
 {
-  return std::acos(-1.0) * radius_ * radius_;
-}
+  Circle::Circle(double radius, const point_t& pos):
+    radius_(radius),
+    pos_(pos)
+  {
+    if (!(radius_ > 0.0))
+    {
+      throw std::invalid_argument("Circle: radius must be positive");
+    }
+  }
 
-rectangle_t Circle::getFrameRect() const
-{
-  return {radius_ * constants::two, radius_ * constants::two, pos_};
-}
+  double Circle::getArea() const
+  {
+    return constants::pi * radius_ * radius_;
+  }
 
-void Circle::move(const point_t& pos)
-{
-  pos_ = pos;
-}
+  rectangle_t Circle::getFrameRect() const
+  {
+    return {radius_ * constants::two, radius_ * constants::two, pos_};
+  }
 
-void Circle::move(double dx, double dy)
-{
-  pos_.x += dx;
-  pos_.y += dy;
-}
+  void Circle::move(const point_t& pos)
+  {
+    pos_ = pos;
+  }
 
-void Circle::scale(double k)
-{
-  radius_ *= k;
+  void Circle::move(double dx, double dy)
+  {
+    pos_.x += dx;
+    pos_.y += dy;
+  }
+
+  void Circle::scale(double k)
+  {
+    if (!(k > 0.0))
+    {
+      throw std::invalid_argument("Circle: scaling factor must be positive");
+    }
+
+    radius_ *= k;
+  }
 }

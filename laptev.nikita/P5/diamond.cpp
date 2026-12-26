@@ -1,36 +1,52 @@
 #include "diamond.hpp"
 
+#include <stdexcept>
+
+#include "base-types.hpp"
 #include "constants.hpp"
 
-Diamond::Diamond(double diag_h, double diag_v, const point_t& pos):
-  diag_h_(diag_h),
-  diag_v_(diag_v),
-  pos_(pos)
-{}
-
-double Diamond::getArea() const
+namespace laptev
 {
-  return constants::half * diag_h_ * diag_v_;
-}
+  Diamond::Diamond(double diag_h, double diag_v, const point_t& pos):
+    diag_h_(diag_h),
+    diag_v_(diag_v),
+    pos_(pos)
+  {
+    if (!(diag_h_ > 0.0) || !(diag_v_ > 0.0))
+    {
+      throw std::invalid_argument("Diamond: diagonals must be positive");
+    }
+  }
 
-rectangle_t Diamond::getFrameRect() const
-{
-  return {diag_h_, diag_v_, pos_};
-}
+  double Diamond::getArea() const
+  {
+    return constants::half * diag_h_ * diag_v_;
+  }
 
-void Diamond::move(const point_t& pos)
-{
-  pos_ = pos;
-}
+  rectangle_t Diamond::getFrameRect() const
+  {
+    return {diag_h_, diag_v_, pos_};
+  }
 
-void Diamond::move(double dx, double dy)
-{
-  pos_.x += dx;
-  pos_.y += dy;
-}
+  void Diamond::move(const point_t& pos)
+  {
+    pos_ = pos;
+  }
 
-void Diamond::scale(double k)
-{
-  diag_h_ *= k;
-  diag_v_ *= k;
+  void Diamond::move(double dx, double dy)
+  {
+    pos_.x += dx;
+    pos_.y += dy;
+  }
+
+  void Diamond::scale(double k)
+  {
+    if (!(k > 0.0))
+    {
+      throw std::invalid_argument("Diamond: scaling factor must be positive");
+    }
+
+    diag_h_ *= k;
+    diag_v_ *= k;
+  }
 }
