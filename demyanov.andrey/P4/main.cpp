@@ -3,10 +3,9 @@
 #include <cstring>
 #include <iostream>
 
-const int success = 0;
-const int error = 1;
-
 namespace demyanov {
+  const int success = 0;
+  const int error = 1;
 
   char *readLine()
   {
@@ -108,6 +107,8 @@ int main()
   using demyanov::readLine;
   using demyanov::var16;
   using demyanov::var5;
+  using demyanov::success;
+  using demyanov::error;
 
   const char *const str_1 = readLine();
 
