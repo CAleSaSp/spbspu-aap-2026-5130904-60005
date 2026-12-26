@@ -104,11 +104,11 @@ namespace demyanov {
 
 int main()
 {
+  using demyanov::error;
   using demyanov::readLine;
+  using demyanov::success;
   using demyanov::var16;
   using demyanov::var5;
-  using demyanov::success;
-  using demyanov::error;
 
   const char *const str_1 = readLine();
 
