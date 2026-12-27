@@ -4,9 +4,9 @@
 #include <new>
 #include <stdexcept>
 
-#include <shapes/bubble.hpp>
-#include <shapes/rectangle.hpp>
-#include <shapes/square.hpp>
+#include "../common/shapes/bubble.hpp"
+#include "../common/shapes/rectangle.hpp"
+#include "../common/shapes/square.hpp"
 
 namespace abdullaeva {
   const int input_error_code = 1;

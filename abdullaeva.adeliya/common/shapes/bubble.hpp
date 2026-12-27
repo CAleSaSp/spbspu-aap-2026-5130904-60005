@@ -1,8 +1,8 @@
 #ifndef BUBBLE_HPP
 #define BUBBLE_HPP
 
-#include <shapes/base-types.hpp>
-#include <shapes/shape.hpp>
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace abdullaeva {
   class Bubble: public Shape {
